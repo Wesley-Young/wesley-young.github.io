@@ -16,7 +16,7 @@
   "dependencies": {
     "@theguild/remark-mermaid": "^0.3.0",
     "katex": "^0.16.47",
-    "next": "^16.4.2",
+    "next": "^16.5.1",
     "nextra": "^4.6.1",
     "nextra-theme-blog": "^4.6.1",
     "react": "^19.3.1",
