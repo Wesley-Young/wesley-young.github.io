@@ -14,7 +14,7 @@ export default function Page() {
       <div className="friends-list">
         {friends.map((friend) => (
           <div key={friend.link} className="friend-card">
-            <Image src={friend.avatarUrl} alt={friend.title} className="friend-avatar" />
+            <Image src={friend.avatarUrl} alt={friend.title} width={64} height={64} className="friend-avatar" />
             <div className="friend-card-content">
               <h3>
                 <a href={friend.link} target="_blank" rel="noopener noreferrer">
