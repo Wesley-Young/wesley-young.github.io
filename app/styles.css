@@ -5,11 +5,19 @@ body {
 :root {
   --friend-card-bg: #ffffff;
   --friend-card-border: #e0e0e0;
+  --timeline-line: #e2e8f0;
+  --timeline-dot: #94a3b8;
+  --timeline-muted: #64748b;
+  --timeline-text: #0f172a;
 }
 
 .dark {
   --friend-card-bg: #0f172a;
   --friend-card-border: #1f2937;
+  --timeline-line: #1e293b;
+  --timeline-dot: #475569;
+  --timeline-muted: #94a3b8;
+  --timeline-text: #f1f5f9;
 }
 
 code,
@@ -115,6 +123,98 @@ code.nextra-code {
   background: var(--friend-card-border);
 }
 
+.posts-timeline {
+  display: flex;
+  flex-direction: column;
+  gap: 2.25rem;
+  margin-top: 2rem;
+}
+
+.timeline-year-header {
+  display: flex;
+  align-items: baseline;
+  gap: 0.625rem;
+  margin-bottom: 1rem;
+}
+
+.timeline-year-title {
+  margin: 0;
+  font-size: 1.5rem;
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+  color: var(--timeline-text);
+  font-variant-numeric: tabular-nums;
+}
+
+.timeline-list {
+  --timeline-dot-top: 0.9875rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.timeline-item {
+  position: relative;
+  display: flex;
+  align-items: baseline;
+  gap: 1rem;
+  padding: 0.5rem 0 0.5rem 1.75rem;
+}
+
+.timeline-item::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: var(--timeline-dot-top);
+  width: 10px;
+  height: 10px;
+  border-radius: 9999px;
+  background-color: var(--friend-card-bg);
+  border: 2px solid var(--timeline-dot);
+}
+
+.timeline-item:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  left: 4px;
+  top: calc(var(--timeline-dot-top) + 10px);
+  bottom: calc(-1 * var(--timeline-dot-top));
+  width: 2px;
+  background-color: var(--timeline-line);
+}
+
+.timeline-date {
+  flex-shrink: 0;
+  font-size: 0.875rem;
+  line-height: 1.6;
+  color: var(--timeline-muted);
+  font-variant-numeric: tabular-nums;
+  font-family:
+    SFMono-Regular, "SF Mono", "JetBrains Mono", Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+}
+
+.timeline-content {
+  min-width: 0;
+  flex: 1;
+}
+
+.timeline-title {
+  display: inline-block;
+  font-size: 1rem;
+  font-weight: 500;
+  line-height: 1.6;
+  color: var(--timeline-text);
+  text-decoration: none;
+}
+
+.timeline-description {
+  margin: 0.25rem 0 0;
+  font-size: 0.875rem;
+  line-height: 1.5;
+  color: var(--timeline-muted);
+}
+
 @media (max-width: 640px) {
   .nav-links {
     display: none;
@@ -122,5 +222,21 @@ code.nextra-code {
 
   .nav-dropdown {
     display: block;
+  }
+
+  .timeline-list {
+    --timeline-dot-top: 0.85rem;
+  }
+
+  .timeline-item {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.125rem;
+    padding: 0.5rem 0 0.5rem 1.5rem;
+  }
+
+  .timeline-date {
+    font-size: 0.8125rem;
+    line-height: 1.5;
   }
 }
