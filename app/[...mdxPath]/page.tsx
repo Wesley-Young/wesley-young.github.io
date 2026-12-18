@@ -6,7 +6,7 @@ import { useMDXComponents as getMDXComponents } from '../../mdx-components';
 export const generateStaticParams = generateStaticParamsFor('mdxPath');
 
 interface PageProps {
-  params: Promise<{ mdxPath?: string[] }>;
+  params: Promise<{ mdxPath: string[] }>;
 }
 
 export async function generateMetadata(props: PageProps): Promise<Metadata> {

@@ -9,8 +9,8 @@ import 'katex/dist/katex.min.css';
 import NavDropdown, { type NavItem } from './nav-dropdown';
 
 const navItems: NavItem[] = [
-  { href: '/', label: 'Home' },
-  { href: '/posts', label: 'Posts' },
+  { href: '/', label: 'Posts' },
+  { href: '/about', label: 'About' },
   { href: '/friends', label: 'Friends' },
   {
     href: 'https://github.com/Wesley-Young',
