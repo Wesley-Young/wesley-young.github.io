@@ -12,12 +12,6 @@ const navItems: NavItem[] = [
   { href: '/', label: 'Posts' },
   { href: '/about', label: 'About' },
   { href: '/friends', label: 'Friends' },
-  {
-    href: 'https://github.com/Wesley-Young',
-    label: 'GitHub',
-    target: '_blank',
-    rel: 'noopener noreferrer',
-  },
 ];
 
 function Links() {
