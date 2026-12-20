@@ -3,6 +3,8 @@ import { Head } from 'nextra/components';
 import { getPageMap } from 'nextra/page-map';
 import { Footer, Layout, Navbar, ThemeSwitch } from 'nextra-theme-blog';
 import type { ReactNode } from 'react';
+import '@fontsource-variable/google-sans';
+import '@fontsource-variable/google-sans/wght-italic.css';
 import 'nextra-theme-blog/style.css';
 import './styles.css';
 import 'katex/dist/katex.min.css';

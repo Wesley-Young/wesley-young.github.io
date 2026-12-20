@@ -1,8 +1,5 @@
-body {
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-}
-
 :root {
+  --x-font-sans: "Google Sans Variable", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --friend-card-bg: #ffffff;
   --friend-card-border: #e0e0e0;
   --timeline-line: #e2e8f0;
@@ -13,6 +10,10 @@ body {
   --button-bg-hover: #f8fafc;
   --button-border: #cbd5e1;
   --button-border-hover: #94a3b8;
+}
+
+body {
+  font-family: var(--x-font-sans);
 }
 
 .dark {

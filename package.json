@@ -14,6 +14,7 @@
   "author": "",
   "packageManager": "pnpm@12.18.0",
   "dependencies": {
+    "@fontsource-variable/google-sans": "^5.3.5",
     "@theguild/remark-mermaid": "^0.3.0",
     "katex": "^0.16.47",
     "next": "^16.5.1",
