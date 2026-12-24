@@ -1,0 +1,68 @@
+name: Sync GitHub Profile README
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'profile.ts'
+      - 'scripts/generate-profile-readme.ts'
+      - '.github/workflows/sync-profile.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: sync-profile
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Verify PROFILE_REPO_TOKEN is configured
+        env:
+          PROFILE_REPO_TOKEN: ${{ secrets.PROFILE_REPO_TOKEN }}
+        run: |
+          if [ -z "$PROFILE_REPO_TOKEN" ]; then
+            echo "::error::Missing PROFILE_REPO_TOKEN secret. Add a fine-grained PAT with Contents (Read and write) access to Wesley-Young/Wesley-Young."
+            exit 1
+          fi
+
+      - name: Checkout blog repository
+        uses: actions/checkout@v5
+        with:
+          path: blog
+
+      - name: Checkout profile repository
+        uses: actions/checkout@v5
+        with:
+          repository: Wesley-Young/Wesley-Young
+          ref: main
+          token: ${{ secrets.PROFILE_REPO_TOKEN }}
+          path: profile
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+
+      - name: Generate profile README
+        run: node blog/scripts/generate-profile-readme.ts --output profile/README.md
+
+      - name: Commit and push changes
+        working-directory: profile
+        env:
+          SOURCE_SHA: ${{ github.sha }}
+          SOURCE_REPO: ${{ github.repository }}
+        run: |
+          if [ -z "$(git status --porcelain -- README.md)" ]; then
+            echo "README.md is already up to date."
+            exit 0
+          fi
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add README.md
+          git commit -m "chore: sync profile README from ${SOURCE_REPO}@${SOURCE_SHA::7}"
+          git push origin main

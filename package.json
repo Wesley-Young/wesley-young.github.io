@@ -1,6 +1,7 @@
 {
   "name": "blog",
   "version": "1.0.0",
+  "type": "module",
   "description": "",
   "main": "index.js",
   "scripts": {
@@ -8,7 +9,8 @@
     "build": "next build",
     "start": "next start",
     "lint": "biome check .",
-    "format": "biome check --write ."
+    "format": "biome check --write .",
+    "generate:profile": "node scripts/generate-profile-readme.ts"
   },
   "keywords": [],
   "author": "",
